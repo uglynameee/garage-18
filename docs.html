@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Гараж-18 · Проверка API</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      header .box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+      }
+      main.box {
+        padding: 55px 0;
+      }
+      h1 {
+        font-size: clamp(34px, 4vw, 59px);
+      }
+      h2 {
+        font-size: 25px;
+        letter-spacing: 0;
+      }
+      section {
+        padding: 25px;
+        background: white;
+        border-radius: 16px;
+        min-width: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 22px;
+        margin-top: 30px;
+      }
+      .list {
+        display: grid;
+        gap: 8px;
+        margin: 20px 0;
+      }
+      .list button {
+        padding: 12px 10px;
+        text-align: left;
+        border-radius: 7px;
+        overflow-wrap: anywhere;
+        font: bold 15px monospace;
+      }
+      .list button:hover,
+      .active {
+        background: #edf1f4;
+      }
+      .list b {
+        display: inline-block;
+        width: 52px;
+        color: #007454;
+      }
+      .list b.post {
+        color: #c1440f;
+      }
+      .dark {
+        color: #eff3fc;
+        background: #171e27;
+      }
+      .dark div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      pre {
+        overflow: auto;
+        max-height: 510px;
+        font: 15px/1.6 monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      output {
+        color: #7eeec8;
+        font-weight: 800;
+      }
+      textarea,
+      input {
+        font: 15px monospace;
+        background: #f8f8f8;
+        color: #18212b;
+        border: 1px solid #dfe4e7;
+      }
+      textarea {
+        min-height: 180px;
+      }
+      .cta {
+        margin-top: 14px;
+      }
+      p {
+        color: #4b5464;
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 16px;
+        }
+        .list button {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="box">
+        <a class="logo" href="/"><i></i>ГАРАЖ-<span>18</span></a
+        ><a href="/">На сайт →</a>
+      </div>
+    </header>
+    <main class="box">
+      <div class="eyebrow"><span></span>HTTP · JSON · V1</div>
+      <h1>Проверка API</h1>
+      <p>Выберите запрос и нажмите «Выполнить». Данные поступают из SQLite.</p>
+      <div class="grid">
+        <section>
+          <h2>Запрос</h2>
+          <div class="list"></div>
+          <p id="info"></p>
+          <label id="params">Параметры<input /></label>
+          <label id="bodyLabel"
+            >Тело запроса, JSON<textarea spellcheck="false"></textarea>
+          </label>
+          <button class="cta" id="run">Выполнить →</button>
+        </section>
+        <section class="dark">
+          <div>
+            <h2>Ответ сервера</h2>
+            <output></output>
+          </div>
+          <pre></pre>
+        </section>
+      </div>
+    </main>
+    <script>
+      const $ = (q) => document.querySelector(q);
+      const tomorrow = new Date(Date.now() + 28 * 3600 * 1000)
+        .toISOString()
+        .slice(0, 10);
+      const routes = [
+        ["GET", "services", "Услуги, категории и стоимость работ в рублях."],
+        [
+          "GET",
+          "availability",
+          "Доступное время начала ремонта в Ижевске. Длительность задаётся в минутах.",
+        ],
+        ["GET", "health", "Проверка доступности сервера и таблицы услуг."],
+        [
+          "POST",
+          "requests",
+          "Создаёт настоящую запись в очереди заявок. Для демонстрации используйте вымышленные данные.",
+        ],
+        [
+          "POST",
+          "requests/status",
+          "Статус по ключу из ответа на создание заявки. Не передавайте ключ другим людям.",
+        ],
+      ];
+      let selected = 0,
+        key = "",
+        seq = 0;
+      function choose(i) {
+        selected = i;
+        seq++;
+        document
+          .querySelectorAll(".list button")
+          .forEach((b, j) => b.classList.toggle("active", i === j));
+        $("#params").hidden = i !== 1;
+        $("#bodyLabel").hidden = i < 3;
+        $("#info").textContent = routes[i][2];
+        $("input").value = "day=" + tomorrow + "&duration=60";
+        $("textarea").value = JSON.stringify(
+          i === 3
+            ? {
+                name: "Демо Клиент",
+                phone: "70000000077",
+                make: "LADA",
+                model: "Vesta",
+                plate: "Х077ХХ18",
+                service: 1,
+                day: tomorrow,
+                start: 1080,
+                note: "Проверить фильтр",
+              }
+            : { key },
+          null,
+          2,
+        );
+        $("pre").textContent = "Запрос ещё не отправлен";
+        $("output").textContent = "";
+      }
+      routes.forEach(([method, path], i) => {
+        const b = document.createElement("button");
+        b.innerHTML =
+          '<b class="' +
+          method.toLowerCase() +
+          '">' +
+          method +
+          "</b>/api/v1/" +
+          path;
+        b.onclick = () => choose(i);
+        $(".list").append(b);
+      });
+      async function run() {
+        const i = selected,
+          current = ++seq;
+        const [method, path] = routes[i],
+          options = { method };
+        const url = "/api/v1/" + path + (i === 1 ? "?" + $("input").value : "");
+        $("#run").disabled = true;
+        try {
+          if (method === "POST") {
+            options.body = JSON.stringify(JSON.parse($("textarea").value));
+            options.headers = { "Content-Type": "application/json" };
+            if (i === 3 && !confirm("Добавить заявку в базу сервиса?")) return;
+          }
+          const res = await fetch(url, options);
+          const data = await res.json();
+          if (i === 3 && data.key) key = data.key;
+          if (current !== seq) return;
+          $("output").textContent = res.status + " " + res.statusText;
+          $("pre").textContent = JSON.stringify(data, null, 2);
+        } catch (e) {
+          $("output").textContent = "Ошибка";
+          $("pre").textContent = e.message;
+        } finally {
+          $("#run").disabled = false;
+        }
+      }
+      $("#run").onclick = run;
+      choose(0);
+      run();
+    </script>
+  </body>
+</html>

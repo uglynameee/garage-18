@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Гараж-18 — автосервис в Ижевске</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="box head">
+        <a class="logo" href="#home" aria-label="Гараж-18, на главную"
+          ><i></i>ГАРАЖ-<span>18</span></a
+        >
+        <nav>
+          <a href="#services">Услуги и цены</a><a href="#about">О сервисе</a
+          ><a href="#booking">Запись</a
+          ><button class="my" hidden>Мои заявки</button>
+        </nav>
+        <div class="hours">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 6v6l4 2" /></svg
+          >Ежедневно <b>09:00 – 19:00</b>
+        </div>
+        <button id="menu" aria-label="Меню" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="pictures">
+          <img
+            src="/assets/garage.png"
+            alt="Вечерний вид на фасад Гаража-18"
+            class="selected"
+            fetchpriority="high"
+          />
+          <img src="/assets/workshop.png" alt="Ремонтный бокс с подъёмниками" />
+          <img src="/assets/mechanic.png" alt="Мастер под капотом автомобиля" />
+        </div>
+        <div class="box front">
+          <div class="eyebrow"><span></span>РЕМОНТ И ОБСЛУЖИВАНИЕ</div>
+          <h1>Автосервис<br />в Ижевске</h1>
+          <p>
+            От замены масла до ремонта подвески.<br />Согласуем работы и
+            стоимость до начала ремонта.
+          </p>
+          <a class="cta" href="#booking">Записаться на ремонт <span>→</span></a>
+        </div>
+        <div class="box controls">
+          <div class="pager">
+            <b>01</b>
+            <div class="lines"><i class="current"></i><i></i><i></i></div>
+            03
+          </div>
+          <div class="arrows">
+            <button id="prev" aria-label="Предыдущее фото">←</button
+            ><button id="next" aria-label="Следующее фото">→</button>
+          </div>
+        </div>
+      </section>
+      <section class="box part" id="services">
+        <div class="section-title">
+          <h2>Услуги и цены</h2>
+          <p>Цены указаны за работу, без запчастей.</p>
+        </div>
+        <div id="prices">Загружаем прайс…</div>
+      </section>
+      <section id="about" class="box part">
+        <div class="photos">
+          <img
+            src="/assets/workshop.png"
+            loading="lazy"
+            alt="Рабочие посты автосервиса"
+          /><img
+            loading="lazy"
+            src="/assets/mechanic.png"
+            alt="Механик за работой"
+          />
+        </div>
+        <div class="story">
+          <div class="eyebrow"><span></span>ГАРАЖ-18</div>
+          <h2>Как проходит ремонт</h2>
+          <p>
+            В мастерской четыре поста. Принимаем по записи и в порядке живой
+            очереди, если есть свободный мастер.
+          </p>
+          <ol>
+            <li>
+              <b>Осматриваем машину</b>
+              <p>Слушаем, что вас беспокоит, и проверяем автомобиль.</p>
+            </li>
+            <li>
+              <b>Согласуем смету</b>
+              <p>Обсуждаем список работ, запчасти и срок выдачи.</p>
+            </li>
+            <li>
+              <b>Возвращаем автомобиль</b>
+              <p>
+                Показываем, что сделали. История ремонта останется в карточке
+                автомобиля.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="booking">
+        <div class="box part booking">
+          <div class="intro">
+            <div class="eyebrow"><span></span>ИЖЕВСК · 09:00 – 19:00</div>
+            <h2>Запись на ремонт</h2>
+            <p>
+              Выберите удобное время. Администратор проверит расписание и
+              подтвердит визит. Если время занято, предложим другой вариант.
+            </p>
+            <button class="my" hidden>Мои заявки →</button>
+          </div>
+          <form id="request" method="post">
+            <label
+              >Ваше имя<input
+                name="name"
+                autocomplete="given-name"
+                required
+                minlength="2"
+                maxlength="80"
+                placeholder="Алексей"
+            /></label>
+            <label
+              >Телефон<input
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                required
+                maxlength="30"
+                placeholder="+7 (___) ___-__-__"
+            /></label>
+            <label
+              >Марка<input
+                name="make"
+                required
+                maxlength="60"
+                placeholder="LADA"
+            /></label>
+            <label
+              >Модель<input
+                name="model"
+                required
+                maxlength="60"
+                placeholder="Vesta"
+            /></label>
+            <label
+              >Услуга<select name="service" required>
+                <option value="">Выберите услугу</option>
+              </select></label
+            >
+            <label
+              >Госномер <small>по желанию</small
+              ><input name="plate" maxlength="20" placeholder="А123ВС18"
+            /></label>
+            <label
+              >Желаемая дата<input name="day" type="date" required
+            /></label>
+            <label
+              >Время по Ижевску<select name="start" required></select
+            ></label>
+            <label class="wide"
+              >Что случилось? <small>по желанию</small
+              ><textarea
+                name="note"
+                rows="3"
+                maxlength="500"
+                placeholder="Например, при торможении появился скрип"
+              ></textarea>
+            </label>
+            <div class="wide error" role="alert"></div>
+            <button class="cta wide" type="submit" disabled>
+              Отправить заявку <span>→</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="box">
+        <a class="logo" href="#home"><i></i>ГАРАЖ-<span>18</span></a
+        ><span>Ижевск · Учебный проект</span>
+      </div>
+    </footer>
+    <button id="loginButton">
+      <svg viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="12" rx="3" />
+        <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" /></svg
+      >Вход в DB
+    </button>
+    <dialog id="auth">
+      <button class="close" aria-label="Закрыть">×</button>
+      <h2>Вход в DB</h2>
+      <p>Для сотрудников «Гаража-18»</p>
+      <form id="login" method="post">
+        <label
+          >Логин<input name="login" required autocomplete="username"
+        /></label>
+        <label
+          >Пароль<input
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+        /></label>
+        <div class="error" role="alert"></div>
+        <button type="submit" class="cta">Войти <span>→</span></button>
+      </form>
+    </dialog>
+    <dialog id="result">
+      <button class="close" aria-label="Закрыть">×</button>
+      <h2>Заявка отправлена</h2>
+      <div id="confirmation"></div>
+      <button class="cta" id="see">Проверить статус →</button>
+    </dialog>
+    <dialog id="status">
+      <button class="close" aria-label="Закрыть">×</button>
+      <h2>Мои заявки</h2>
+      <p>Заявки, отправленные из этого браузера.</p>
+      <div id="entries"></div>
+      <button id="refresh">Обновить статус</button>
+    </dialog>
+  </body>
+</html>
